@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>(비공식) solved.ac Discord Extension</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <h1>(비공식) solved.ac Discord Extension</h1>
+    </header>
+
+    <section class="card status-card" aria-labelledby="status-heading">
+      <div>
+        <h2 id="status-heading">동기화 상태</h2>
+        <p id="status" role="status">설정을 불러오는 중입니다.</p>
+        <p id="api-error" class="error" hidden></p>
+      </div>
+      <button id="poll" type="button" class="secondary" disabled>갱신</button>
+    </section>
+
+    <section class="card" aria-labelledby="account-heading">
+      <div class="section-heading">
+        <h2 id="account-heading">solved.ac 계정</h2>
+        <a href="https://backstage.solved.ac/developer/apps" target="_blank" rel="noreferrer">API 앱 등록 ↗</a>
+      </div>
+      <form id="account-form">
+        <label>
+          solved.ac 핸들
+          <input id="handle" name="handle" type="text" required maxlength="64" autocomplete="off"
+            autocapitalize="none" spellcheck="false" placeholder="solved.ac 프로필 아이디">
+        </label>
+        <div class="form-grid">
+          <label>
+            Client ID
+            <input id="client-id" name="clientId" type="text" required autocomplete="off"
+              autocapitalize="none" spellcheck="false">
+          </label>
+          <label>
+            Client Secret
+            <input id="client-secret" name="clientSecret" type="password" autocomplete="off"
+              autocapitalize="none" spellcheck="false">
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="primary">계정 저장</button>
+          <p id="account-feedback" class="feedback" role="status"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="webhooks-heading">
+      <h2 id="webhooks-heading">Discord 웹후크</h2>
+      <ul id="webhook-list" class="webhook-list" aria-label="등록된 웹후크"></ul>
+      <p id="webhook-empty" class="empty">등록된 웹후크가 없습니다.</p>
+
+      <form id="webhook-form">
+        <h3 id="webhook-form-heading">웹후크 추가</h3>
+        <div class="form-grid webhook-grid">
+          <label>
+            이름
+            <input id="webhook-name" name="name" type="text" required maxlength="60" autocomplete="off"
+              placeholder="예: 알고리즘 기록">
+          </label>
+          <label>
+            웹후크 URL
+            <input id="webhook-url" name="url" type="password" required autocomplete="off"
+              autocapitalize="none" spellcheck="false" placeholder="https://discord.com/api/webhooks/…">
+          </label>
+        </div>
+        <div class="form-actions">
+          <button id="save-webhook" type="submit" class="primary">웹후크 추가</button>
+          <button id="cancel-edit" type="button" class="secondary" hidden>취소</button>
+          <p id="webhook-feedback" class="feedback" role="status"></p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <template id="webhook-row">
+    <li class="webhook-row">
+      <div class="webhook-info">
+        <span class="webhook-name"></span>
+        <span class="webhook-status"></span>
+        <p class="error webhook-error" hidden></p>
+      </div>
+      <div class="webhook-actions">
+        <button type="button" class="secondary toggle-webhook"></button>
+        <button type="button" class="secondary edit-webhook">수정</button>
+        <button type="button" class="quiet delete-webhook">삭제</button>
+      </div>
+    </li>
+  </template>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "(비공식) solved.ac Discord Extension",
+  "version": "1.0.0",
+  "description": "solved.ac에 연동된 OJ에서 새 문제를 풀면 지정된 Discord 채널로 알림을 보내는 비공식 크롬 확장 프로그램입니다.",
+  "minimum_chrome_version": "120",
+  "permissions": ["alarms", "storage"],
+  "host_permissions": ["https://solved.ac/*", "https://discord.com/*"],
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "(비공식) solved.ac Discord Extension 설정"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}
